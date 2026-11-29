@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import Onboarding from '../components/Onboarding.astro';
 import { site, url } from '../site.config';
 interface Props { title?: string; description?: string }
 const { title, description = site.description } = Astro.props;
@@ -50,8 +51,10 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
     <footer class="foot">
       <div class="wrap body-sm muted">
         Everything here is a file in <a href={site.repoUrl}>{site.repo}</a>, so every change is a commit you can see and cite.
+        <a href="?tour=1" data-tour class="tour">New here? Take the tour</a>
       </div>
     </footer>
+    <Onboarding />
     <script is:inline>
       (function () {
         var btns = document.querySelectorAll('[data-set-view]');
@@ -89,5 +92,6 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
   .view:hover { color: var(--ink); }
   .view[aria-pressed='true'] { background: var(--ink); color: var(--surface-0); }
   @media (max-width: 560px) { .gh-label { display: none; } .bar { gap: var(--space-2); } .name { font-size: 16px; line-height: 20px; } .views { margin-right: 0; } .view { padding: 6px var(--space-2); } .nav :global(.btn) { padding-left: var(--space-2); padding-right: var(--space-2); } }
+  .tour { margin-left: var(--space-2); white-space: nowrap; }
   .foot { border-top: var(--stroke-hairline) solid var(--line); margin-top: var(--space-16); padding: var(--space-8) 0; }
 </style>

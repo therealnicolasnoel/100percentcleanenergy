@@ -4,6 +4,18 @@ An Astro site for the 100 problems. Each problem has four pages: **Act** (where 
 
 It starts with one problem open: **11. Generate 100% of the world's electricity from clean sources**. Every problem uses the same layouts.
 
+## First-visit onboarding
+
+One short sequence for the whole platform (`src/components/Onboarding.astro`, in every page's layout), shown once, the first time someone arrives on any page:
+
+1. Why: a hundred problems will decide this century (with the 100 problems, the open ones lit).
+2. Our mission: make the path visible so anyone can help walk it (goal → parts → steps → projects).
+3. What's working: how many organisations and projects are mapped, and an open problem's chance by 2050, which projects change.
+4. Your part: build, join a team, fund or support, research, or look around.
+5. Your first step: a button that fits that choice and the problem being viewed (for example "Open a project"), and Simple or Advanced.
+
+All the words are in `src/data/onboarding.ts`; the numbers are filled in at build time. "New here? Take the tour" in the footer, or `?tour=1` on any link, opens it again (`?tour=0` keeps it closed). Whether someone has seen it, and what they chose, is kept in the browser for now (`src/lib/firstVisit.ts`). When accounts arrive, read and write the account's flag in that one file.
+
 ## Simple and Advanced views
 
 A switch in the top bar shows each page at two levels of detail. The choice is remembered per visitor, and a link with `?view=advanced` or `?view=simple` sets it.
