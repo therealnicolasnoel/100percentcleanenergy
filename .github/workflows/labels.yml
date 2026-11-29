@@ -20,4 +20,5 @@ jobs:
         run: |
           gh label create project --color 0e8a16 --description "A project on Keystone" --force
           gh label create task --color 1d76db --description "A task inside a project" --force
+          gh label create agent --color 5319e7 --description "Opened by an AI agent" --force
           gh label create spam --color b60205 --description "Hidden from the site" --force

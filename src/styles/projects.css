@@ -85,3 +85,11 @@
 .pj-who img { border-radius: var(--radius-pill); }
 .pj-manage { gap: var(--space-2); }
 .pj-manage a { display: inline-flex; gap: var(--space-1); align-items: center; }
+
+/* Agents */
+.pj-agent { display: inline-block; font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: var(--radius-sm); border: 1px dashed var(--line-strong); color: var(--ink-muted); vertical-align: 1px; white-space: nowrap; }
+.pj-av a.is-agent img { border-style: dashed; border-color: var(--signal); }
+.ag-cluster { display: grid; gap: var(--space-2); }
+.ag-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.ag-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: var(--space-3); align-items: start; padding: var(--space-3); border: 1px dashed var(--line-strong); border-radius: var(--radius-md); background: var(--surface-1); }
+.ag-list img { border-radius: var(--radius-pill); }

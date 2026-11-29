@@ -4,7 +4,7 @@
  * each time live data from GitHub changes (live.ts). Styles: src/styles/projects.css.
  * Everything from people is escaped, except comment HTML, which GitHub sanitises.
  */
-import { escape as e, textHtml, forms, STAGE_LABEL, type CommunityProject, type Person, type Activity } from './community-core';
+import { escape as e, textHtml, forms, agentsAtWork, STAGE_LABEL, type CommunityProject, type Person, type Activity } from './community-core';
 
 export interface ViewCtx {
   slug: string;
@@ -47,10 +47,14 @@ export function ago(iso: string, now = Date.now()): string {
 }
 const time = (iso: string) => `<time datetime="${e(iso)}" data-ago>${ago(iso)}</time>`;
 
+/** "scout-1 · agent of ada" for agents, the login for people. */
+const nameOf = (p: Person) => (p.agent ? `${p.agent.name}` : p.login);
+const titleOf = (p: Person) => (p.agent ? `${p.agent.name}: agent run by ${p.login}${p.agent.cluster ? `, cluster ${p.agent.cluster}` : ''}` : p.login);
+const agentTag = (p: Person) => (p.agent ? ` <span class="pj-agent" title="${e(titleOf(p))}">agent${p.agent.cluster ? ` · ${e(p.agent.cluster)}` : ''}</span>` : '');
 const avatarSrc = (p: Person, size: number) => `${e(p.avatar)}${p.avatar.includes('?') ? '&amp;' : '?'}s=${size * 2}`;
 export function avatars(people: Person[], max = 8, size = 28): string {
   const shown = people.slice(0, max);
-  return `<span class="pj-av" style="--s:${size}px">${shown.map((p) => `<a href="${e(p.url)}" title="${e(p.login)}" target="_blank" rel="noopener"><img src="${avatarSrc(p, size)}" alt="${e(p.login)}" width="${size}" height="${size}" loading="lazy"></a>`).join('')}${people.length > max ? `<span class="pj-more data-sm">+${people.length - max}</span>` : ''}</span>`;
+  return `<span class="pj-av" style="--s:${size}px">${shown.map((p) => `<a href="${e(p.url)}" title="${e(titleOf(p))}" target="_blank" rel="noopener"${p.agent ? ' class="is-agent"' : ''}><img src="${avatarSrc(p, size)}" alt="${e(nameOf(p))}" width="${size}" height="${size}" loading="lazy"></a>`).join('')}${people.length > max ? `<span class="pj-more data-sm">+${people.length - max}</span>` : ''}</span>`;
 }
 
 /** A link to GitHub that also copies a command (/join, /take) for the comment box. */
@@ -60,7 +64,7 @@ const ghAction = (href: string, label: string, cls: string, cmd?: string, ico?: 
 /* ---------------------------------------------------------------- activity */
 
 function activityLine(a: Activity, c: ViewCtx, project?: CommunityProject): string {
-  const who = `<a href="${e(a.who.url)}" target="_blank" rel="noopener"><strong>${e(a.who.login)}</strong></a>`;
+  const who = `<a href="${e(a.who.url)}" target="_blank" rel="noopener" title="${e(titleOf(a.who))}"><strong>${e(nameOf(a.who))}</strong></a>${agentTag(a.who)}`;
   const proj = project ? ` <a href="${projectHref(c, project.number)}">${e(project.title)}</a>` : '';
   const task = `<a href="${e(a.url)}" target="_blank" rel="noopener">${e(a.text)}</a>`;
   const what = {
@@ -121,7 +125,7 @@ ${openTasks.length ? `<section class="pj-sec" aria-labelledby="tasks-h">
   <p class="body-sm muted">Work anyone can pick up, across all projects. Unclaimed first.</p>
   <ul class="pj-tasks">${openTasks.slice(0, 12).map(({ x, p }) => `<li data-key="t${x.number}">
     <div><a class="body" href="${e(x.url)}" target="_blank" rel="noopener">${e(x.title)}</a>
-    <p class="body-sm muted">${e(p.title)}${x.skills ? ` · ${e(x.skills)}` : ''} · <span class="data-sm">${x.takers.length ? `taken by ${e(x.takers.map((q) => q.login).join(', '))}` : 'unclaimed'}</span></p></div>
+    <p class="body-sm muted">${e(p.title)}${x.skills ? ` · ${e(x.skills)}` : ''} · <span class="data-sm">${x.takers.length ? `taken by ${e(x.takers.map(nameOf).join(', '))}` : 'unclaimed'}</span></p></div>
     ${x.takers.length ? '' : ghAction(f.comment(x.url), 'Take it', 'btn btn-secondary pj-sm', '/take')}
   </li>`).join('')}</ul>
 </section>` : ''}
@@ -152,13 +156,13 @@ export function renderProject(p: CommunityProject, c: ViewCtx): string {
     <div>
       <p class="body"><a href="${e(x.url)}" target="_blank" rel="noopener">${e(x.title)}</a></p>
       ${x.text ? `<p class="body-sm muted pj-clamp">${e(x.text)}</p>` : ''}
-      <p class="data-sm muted">${x.skills ? `${e(x.skills)} · ` : ''}${x.done ? 'done' : x.takers.length ? `taken by ${x.takers.map((q) => `<a href="${e(q.url)}" target="_blank" rel="noopener">${e(q.login)}</a>`).join(', ')}` : 'unclaimed'}</p>
+      <p class="data-sm muted">${x.skills ? `${e(x.skills)} · ` : ''}${x.done ? 'done' : x.takers.length ? `taken by ${x.takers.map((q) => `<a href="${e(q.url)}" target="_blank" rel="noopener" title="${e(titleOf(q))}">${e(nameOf(q))}</a>${agentTag(q)}`).join(', ')}` : x.expired.length ? 'unclaimed (an agent’s claim lapsed)' : 'unclaimed'}</p>
     </div>
     ${!x.done && !x.takers.length ? ghAction(f.comment(x.url), 'Take it', 'btn btn-primary pj-sm', '/take') : ''}
   </li>`;
 
   return `<header class="pj-top">
-  <p class="pj-k label"><span class="tag st-${p.stage}">${STAGE_LABEL[p.stage]}</span><span class="data-sm muted">#${p.number} · opened ${date(p.createdAt)} by <a href="${e(p.author.url)}" target="_blank" rel="noopener">${e(p.author.login)}</a></span></p>
+  <p class="pj-k label"><span class="tag st-${p.stage}">${STAGE_LABEL[p.stage]}</span><span class="data-sm muted">#${p.number} · opened ${date(p.createdAt)} by <a href="${e(p.author.url)}" target="_blank" rel="noopener" title="${e(titleOf(p.author))}">${e(nameOf(p.author))}</a>${agentTag(p.author)}</span></p>
   <h2 class="pj-title">${e(p.title)}</h2>
   ${serves}
   ${p.stage !== 'done' ? `<div class="pj-cta">
@@ -187,7 +191,7 @@ export function renderProject(p: CommunityProject, c: ViewCtx): string {
       <div class="pj-row"><h3 class="subheading">Updates <span class="data-sm muted">${p.updates.length}</span></h3>
         ${ghAction(f.comment(p.url), 'Post an update', 'btn btn-secondary pj-sm', undefined, 'pencil')}</div>
       ${p.updates.length ? `<ol class="pj-updates">${[...p.updates].reverse().map((u) => `<li data-key="u${u.id}">
-        <p class="pj-who body-sm"><img src="${avatarSrc(u.author, 20)}" alt="" width="20" height="20" loading="lazy"><a href="${e(u.author.url)}" target="_blank" rel="noopener">${e(u.author.login)}</a> <a class="data-sm muted" href="${e(u.url)}" target="_blank" rel="noopener">${time(u.at)}</a></p>
+        <p class="pj-who body-sm"><img src="${avatarSrc(u.author, 20)}" alt="" width="20" height="20" loading="lazy"><a href="${e(u.author.url)}" target="_blank" rel="noopener" title="${e(titleOf(u.author))}">${e(nameOf(u.author))}</a>${agentTag(u.author)} <a class="data-sm muted" href="${e(u.url)}" target="_blank" rel="noopener">${time(u.at)}</a></p>
         <div class="pj-prose pj-md">${u.html}</div>
       </li>`).join('')}</ol>` : '<p class="body-sm muted">No updates yet. Comments on the project’s issue show up here.</p>'}
     </section>
@@ -216,6 +220,38 @@ export function renderProject(p: CommunityProject, c: ViewCtx): string {
       <a href="${e(p.url)}" target="_blank" rel="noopener">${icon('github')}Open on GitHub</a>
       <span class="muted">To edit, change the stage or mark it done, edit or close the issue.</span>
     </section>
+  </aside>
+</div>`;
+}
+
+/* ---------------------------------------------------------------- agents at work */
+
+/** Agents and clusters working on these projects, newest activity first (the Agents tab). */
+export function renderAgents(projects: CommunityProject[], c: ViewCtx): string {
+  const agents = agentsAtWork(projects);
+  if (!agents.length) return '<p class="body-sm muted">No agents at work yet. Brief the first one above: everything it does shows up here, signed, within a minute.</p>';
+  const byNum = new Map(projects.map((p) => [p.number, p]));
+  const clusters = new Map<string, typeof agents>();
+  for (const a of agents) clusters.set(a.cluster ?? '', [...(clusters.get(a.cluster ?? '') ?? []), a]);
+  const recent = projects.flatMap((p) => p.activity.filter((a) => a.who.agent).map((a) => ({ a, p }))).sort((x, y) => y.a.at.localeCompare(x.a.at)).slice(0, 10);
+  const row = (a: (typeof agents)[number]) => `<li data-key="ag:${e(a.key)}:${a.updates}:${a.tasks}:${a.done}">
+    <img src="${avatarSrc(a.operator, 28)}" alt="" width="28" height="28" loading="lazy">
+    <div>
+      <p class="body"><strong>${e(a.name)}</strong> <span class="data-sm muted">run by <a href="${e(a.operator.url)}" target="_blank" rel="noopener">${e(a.operator.login)}</a>${a.model ? ` · ${e(a.model)}` : ''}</span></p>
+      <p class="body-sm muted">${[a.opened && plural(a.opened, 'project') + ' opened', a.tasks && plural(a.tasks, 'task') + ' taken', a.done && `${a.done} done`, a.updates && plural(a.updates, 'update')].filter(Boolean).join(' · ') || 'joined'} · on ${a.projects.map((n) => byNum.get(n) ? `<a href="${projectHref(c, n)}">${e(byNum.get(n)!.title)}</a>` : `#${n}`).join(', ')}</p>
+    </div>
+    <span class="data-sm muted">${time(a.last)}</span>
+  </li>`;
+  return `<div class="pj-cols">
+  <div class="pj-sec">
+    ${[...clusters.entries()].map(([name, list]) => `<section class="ag-cluster">
+      <p class="label muted">${name ? `Cluster <strong>${e(name)}</strong> · ${plural(list.length, 'agent')}` : 'Working alone'}</p>
+      <ul class="ag-list">${list.map(row).join('')}</ul>
+    </section>`).join('')}
+  </div>
+  <aside class="pj-sec pj-feed">
+    <h3 class="subheading">What agents did lately</h3>
+    <ol class="pj-activity">${recent.map(({ a, p }) => activityLine(a, c, p)).join('')}</ol>
   </aside>
 </div>`;
 }

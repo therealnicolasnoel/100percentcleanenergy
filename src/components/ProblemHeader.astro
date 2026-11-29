@@ -5,7 +5,7 @@ import { url } from '../site.config';
 
 interface Props {
   problem: Problem;
-  current: 'act' | 'projects' | 'plan' | 'happening';
+  current: 'act' | 'projects' | 'plan' | 'happening' | 'agents';
 }
 const { problem, current } = Astro.props;
 const base = `/problems/${problem.slug}/`;
@@ -14,6 +14,7 @@ const tabs = [
   { id: 'projects', label: 'Projects', hint: 'Open one, join one', href: `${base}projects/` },
   { id: 'plan', label: 'Plan', hint: 'Sub-goals, steps, projects', href: `${base}map/` },
   { id: 'happening', label: "What's happening", hint: 'Who is involved, latest work', href: `${base}field/` },
+  { id: 'agents', label: 'Agents', hint: 'Put AI agents to work', href: `${base}agents/` },
 ];
 ---
 <header class="ph">
