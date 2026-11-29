@@ -4,6 +4,19 @@ An Astro site for the 100 problems. Each problem has four pages: **Act** (where 
 
 It starts with one problem open: **11. Generate 100% of the world's electricity from clean sources**. Every problem uses the same layouts.
 
+## Simple and Advanced views
+
+A switch in the top bar shows each page at two levels of detail. The choice is remembered per visitor, and a link with `?view=advanced` or `?view=simple` sets it.
+
+| Page | Simple (default, for anyone) | Advanced |
+|---|---|---|
+| Act | The chance by 2050 in one sentence with a bar, where new projects help most, projects to join, and three futures as plain bars | Adds the projects the forecast depends on, project metrics and ranking, and the git-style forecast |
+| Projects | The same in both | |
+| Plan | Each sub-goal as a card: when it's likely done, the biggest blocker, where new projects help most, its steps and "Start a project" | The tree map with its inspector |
+| What's happening | Who's working on it by group, where it's busy and where it's quiet, and the latest work across kinds | The full breakdown: Sankey, activity by step, the searchable directory and every organisation |
+
+Mark markup `.simple-only` or `.adv-only` to place it in one view (`src/styles/global.css`).
+
 ## Run it
 
 ```bash
@@ -156,7 +169,9 @@ Projects people run on the platform. Each one is a GitHub issue labelled `projec
 | Edit, stage, done | Edit the issue's form fields (stage: Idea, Active, Paused). Closing the issue marks the project done |
 | Moderate | Add the `spam` label to hide an issue from the site. Locking or deleting works as usual on GitHub |
 
-Every issue and comment event on a project or task issue rebuilds the site (`deploy.yml`), so changes show within a few minutes. `.github/workflows/labels.yml` creates the `project`, `task` and `spam` labels; run it once from the Actions tab if they don't exist yet.
+Projects are live. The Projects tab and project pages are built with the data at build time and then keep checking GitHub from the visitor's browser (`src/lib/live.ts`), re-rendering with the same code as the build (`src/lib/projectView.ts`) and highlighting what's new. A check is one request ("issues changed since…"), plus one for new comments when something changed. GitHub allows 60 anonymous requests an hour per visitor, so pages check every 10 seconds for two minutes after you click a GitHub action, every 45 seconds after recent activity, every 2 minutes otherwise, never in a hidden tab, and right away when you come back to the tab. The status line ("Live · checked just now") says when it pauses for the limit. A project opened since the last build opens at `projects/live/?n=<number>` until the rebuild gives it its own page.
+
+Every issue and comment event on a project or task issue also rebuilds the site (`deploy.yml`), so the built pages catch up within a few minutes. `.github/workflows/labels.yml` creates the `project`, `task` and `spam` labels; run it once from the Actions tab if they don't exist yet.
 
 Projects count in the simulation like other people's projects: idea 0.6 × 15%, active 1.5 × 40%, done 1.5 × 100% (see [Simulation model](#simulation-model)). Each project page shows how many points it adds to the chance by 2050. A project whose sub-goal isn't in the plan still gets a page, with a note, but isn't counted.
 

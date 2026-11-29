@@ -7,7 +7,7 @@ const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 ---
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-view="simple">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,6 +23,12 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
         try { t = localStorage.getItem('theme'); } catch (e) {}
         if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
         document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        // Simple (default) or Advanced view; ?view=advanced in a link switches and remembers it.
+        var v = null;
+        try { v = new URLSearchParams(location.search).get('view') || localStorage.getItem('view'); } catch (e) {}
+        v = v === 'advanced' ? 'advanced' : 'simple';
+        try { localStorage.setItem('view', v); } catch (e) {}
+        document.documentElement.setAttribute('data-view', v);
       })();
     </script>
   </head>
@@ -31,7 +37,11 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
       <div class="wrap bar">
         <a class="heading name" href={url('/')}>{site.name}</a>
         <nav class="nav">
-          <a class="btn btn-ghost" href={site.repoUrl}><Icon name="github" />GitHub</a>
+          <div class="views" role="group" aria-label="How much detail to show" title="Simple: plain language, the essentials. Advanced: every map, model and breakdown.">
+            <button type="button" class="view" data-set-view="simple">Simple</button>
+            <button type="button" class="view" data-set-view="advanced">Advanced</button>
+          </div>
+          <a class="btn btn-ghost" href={site.repoUrl} aria-label="GitHub"><Icon name="github" /><span class="gh-label">GitHub</span></a>
           <button class="btn btn-ghost" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
         </nav>
       </div>
@@ -43,6 +53,24 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
       </div>
     </footer>
     <script is:inline>
+      (function () {
+        var btns = document.querySelectorAll('[data-set-view]');
+        var sync = function () {
+          var v = document.documentElement.getAttribute('data-view');
+          document.querySelectorAll('.views [data-set-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-view') === v)); });
+        };
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var v = b.getAttribute('data-set-view');
+            document.documentElement.setAttribute('data-view', v);
+            try { localStorage.setItem('view', v); } catch (e) {}
+            sync();
+            if (!b.closest('.views')) window.scrollTo({ top: 0 });
+            window.dispatchEvent(new CustomEvent('viewchange', { detail: v }));
+          });
+        });
+        sync();
+      })();
       document.getElementById('theme').addEventListener('click', function () {
         var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
@@ -55,6 +83,11 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
   .top { border-bottom: var(--stroke-hairline) solid var(--line); background: var(--surface-0); }
   .bar { display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: var(--space-4); }
   .name { color: var(--ink); text-decoration: none; }
-  .nav { display: flex; gap: var(--space-1); }
+  .nav { display: flex; gap: var(--space-1); align-items: center; }
+  .views { display: inline-flex; border: var(--stroke-hairline) solid var(--line-strong); border-radius: var(--radius-sm); padding: 2px; margin-right: var(--space-2); }
+  .view { font: inherit; font-size: 13px; font-weight: 500; line-height: 16px; color: var(--ink-muted); background: none; border: 0; border-radius: 3px; padding: 6px var(--space-3); cursor: pointer; }
+  .view:hover { color: var(--ink); }
+  .view[aria-pressed='true'] { background: var(--ink); color: var(--surface-0); }
+  @media (max-width: 560px) { .gh-label { display: none; } .bar { gap: var(--space-2); } .name { font-size: 16px; line-height: 20px; } .views { margin-right: 0; } .view { padding: 6px var(--space-2); } .nav :global(.btn) { padding-left: var(--space-2); padding-right: var(--space-2); } }
   .foot { border-top: var(--stroke-hairline) solid var(--line); margin-top: var(--space-16); padding: var(--space-8) 0; }
 </style>

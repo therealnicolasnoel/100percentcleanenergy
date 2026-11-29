@@ -1,0 +1,124 @@
+---
+/**
+ * What's happening in plain words, for the Simple view: who is working on the problem,
+ * where it's busy and where it's quiet, and the latest work. The Advanced view shows
+ * the full breakdown (FieldView + People).
+ */
+import { landscape, GROUPS, type Field } from '../lib/field';
+import { GROUP_OF, GROUP_LABEL, GROUP_ORDER } from '../lib/relations';
+import type { ProblemData } from '../lib/problemData';
+import type { Problem } from '../data/problems';
+import { url } from '../site.config';
+
+interface Props { field: Field | null; data: ProblemData; problem: Problem }
+const { field, data, problem } = Astro.props;
+const nf = new Intl.NumberFormat('en');
+const t = (id: string) => data.nodes[id]?.title ?? id;
+
+// Organisations by group: everything found plus people's curated ones.
+const CURATED: Record<string, string> = { builder: 'company', research: 'research', investor: 'investor', funder: 'funder', incubator: 'incubator', policy: 'policy' };
+const orgs = [
+  ...(field?.orgs ?? []).map((o) => ({ name: o.name, type: o.type, n: o.records, url: o.url })),
+  ...data.actors.filter((a) => !(field?.orgs ?? []).some((o) => o.in_network === a.id)).map((a) => ({ name: a.name, type: CURATED[a.kind] ?? 'other', n: 1000, url: a.url ?? null })),
+];
+const GROUP_TEXT: Record<string, string> = {
+  building: 'companies, startups and open-source teams building things',
+  research: 'universities, labs and nonprofits doing research',
+  capital: 'investors, funders and incubators putting in money and support',
+  policy: 'governments and others setting the rules',
+};
+const groups = GROUP_ORDER.map((g) => {
+  const list = orgs.filter((o) => (GROUP_OF[o.type] ?? 'policy') === g).sort((a, b) => b.n - a.n);
+  return { id: g, label: GROUP_LABEL[g], count: list.length, top: list.slice(0, 5) };
+}).filter((g) => g.count);
+
+// Busy and quiet parts of the plan.
+const L = field ? landscape(field, data) : null;
+const subs = data.nodes[data.root].children;
+const bySub = L ? subs.map((id) => ({ id, total: L.rows.find((r) => r.id === id)?.total ?? 0 })).sort((a, b) => b.total - a.total) : [];
+const quiet = L ? [...L.quiet].slice(0, 5) : [];
+
+// The newest of each kind in turn (research, code, startups, grants, news…), so one busy kind doesn't fill the list.
+const latest: NonNullable<Field>['records'] = [];
+if (field) {
+  const lanes = GROUPS.map((g) => field.records.filter((r) => r.url && r.date && g.kinds.includes(r.kind)).sort((a, b) => b.date!.localeCompare(a.date!))).filter((l) => l.length);
+  for (let i = 0; latest.length < 8 && lanes.some((l) => l[i]); i++) for (const l of lanes) if (l[i] && latest.length < 8) latest.push(l[i]);
+  latest.sort((a, b) => b.date!.localeCompare(a.date!));
+}
+const KIND_PLAIN: Record<string, string> = { paper: 'Research paper', preprint: 'Research paper', report: 'Report', grant: 'Grant', repo: 'Open-source code', startup: 'Startup', launch: 'Launch', company: 'Company', investor: 'Investor', funder: 'Funder', incubator: 'Incubator', memo: 'Investor note', news: 'News' };
+const date = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<div class="fs">
+  <p class="lead">
+    {field
+      ? <>We found <strong>{nf.format(orgs.length)} organisations</strong> and <strong>{nf.format(field.summary.totals.kept)} pieces of work</strong> (research, open-source code, startups, grants and news) on this problem. It's updated every week.</>
+      : <>{data.actors.length} organisations have been added by people so far.</>}
+  </p>
+
+  <section class="sec" aria-labelledby="who-h">
+    <h2 id="who-h" class="heading">Who's working on it</h2>
+    <div class="groups">
+      {groups.map((g) => (
+        <article class="group">
+          <p class="count"><strong class="data">{nf.format(g.count)}</strong> <span class="body-sm muted">{GROUP_TEXT[g.id]}</span></p>
+          <p class="label muted">{g.label}, for example</p>
+          <ul class="body-sm">{g.top.map((o) => <li>{o.url ? <a href={o.url} target="_blank" rel="noopener">{o.name}</a> : o.name}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {L && (
+    <section class="sec two" aria-labelledby="busy-h">
+      <div>
+        <h2 id="busy-h" class="heading">Where the most is happening</h2>
+        <ol class="rank">
+          {bySub.slice(0, 3).map((s) => <li><a href={url(`/problems/${problem.slug}/map/#${s.id}`)} class="body">{t(s.id)}</a> <span class="data-sm muted">{nf.format(s.total)} pieces of work</span></li>)}
+        </ol>
+      </div>
+      {quiet.length > 0 && (
+        <div>
+          <h2 class="heading">Where almost nobody is working</h2>
+          <p class="body-sm muted">Gaps where a new project could stand out.</p>
+          <ul class="rank">
+            {quiet.map((id) => <li><a href={url(`/problems/${problem.slug}/map/#${id}`)} class="body">{t(id)}</a> <a class="body-sm" href={url(`/problems/${problem.slug}/projects/new/?${new URLSearchParams({ subgoal: data.nodes[id].parent ?? id, step: id })}`)}>Start a project</a></li>)}
+          </ul>
+        </div>
+      )}
+    </section>
+  )}
+
+  {latest.length > 0 && (
+    <section class="sec" aria-labelledby="new-h">
+      <h2 id="new-h" class="heading">Latest work</h2>
+      <ul class="latest">
+        {latest.map((r) => (
+          <li>
+            <p class="label muted">{KIND_PLAIN[r.kind] ?? r.kind} · {date(r.date!)}</p>
+            <a class="body" href={r.url!} target="_blank" rel="noopener">{r.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <p class="body-sm muted">Want every organisation, the full breakdown and the search? <button type="button" class="linkish" data-set-view="advanced">Switch to Advanced</button></p>
+</div>
+<style>
+  .fs { display: grid; gap: var(--space-12); margin-top: var(--space-8); max-width: 1000px; }
+  .fs > * { min-width: 0; }
+  .lead { font-family: var(--font-serif); font-size: 22px; line-height: 32px; max-width: 70ch; }
+  .lead strong { font-weight: 600; }
+  .sec { display: grid; gap: var(--space-4); }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); }
+  .group { display: grid; gap: var(--space-2); align-content: start; background: var(--surface-1); border: var(--stroke-hairline) solid var(--line); border-radius: var(--radius-md); padding: var(--space-4); }
+  .count strong { font-size: 28px; line-height: 32px; display: block; }
+  .group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+  .two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-8); }
+  .two > div { display: grid; gap: var(--space-3); align-content: start; }
+  .rank { margin: 0; padding-left: var(--space-6); display: grid; gap: var(--space-2); }
+  ul.rank { list-style: disc; }
+  .latest { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .latest li { display: grid; gap: 2px; border-bottom: var(--stroke-hairline) solid var(--line); padding-bottom: var(--space-3); }
+  .linkish { font: inherit; color: var(--signal); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+</style>

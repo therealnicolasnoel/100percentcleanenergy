@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ProblemHeader from '../../../components/ProblemHeader.astro';
 import FieldView from '../../../components/FieldView.astro';
 import People from '../../../components/People.astro';
+import FieldSimple from '../../../components/FieldSimple.astro';
 import { activeProblems } from '../../../data/problems';
 import { getProblemData } from '../../../lib/problemData';
 import { getField } from '../../../lib/field';
@@ -18,6 +19,8 @@ const field = getField(problem.slug);
 <BaseLayout title={`What's happening · ${problem.number}. ${problem.title}`}>
   <div class="wide">
     <ProblemHeader problem={problem} current="happening" />
+    {data && <div class="simple-only"><FieldSimple field={field} data={data} problem={problem} /></div>}
+    <div class="adv-only">
     {data && field ? (
       <FieldView field={field} data={data} problem={problem}>
         <People data={data} problem={problem} field={field} />
@@ -28,6 +31,7 @@ const field = getField(problem.slug);
         <p class="body-sm muted">No field scan yet. Add <code class="data-sm">problems/{problem.slug}/scan.json</code> (<code class="data-sm">npm run scan:init -- {problem.slug}</code>), then run the "Scan the field" workflow. <a href={gh.tree(`problems/${problem.slug}`)}>Open the problem folder</a></p>
       </div>
     ) : null}
+    </div>
   </div>
 </BaseLayout>
 <style>

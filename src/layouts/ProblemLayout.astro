@@ -22,6 +22,7 @@ const field = getField(problem.slug);
 const F = data ? buildForecast(buildModel(data), data) : null;
 const main = F?.branches.find((b) => b.kind === 'main');
 const best = F?.branches.find((b) => b.kind === 'best');
+const risk = F?.branches.find((b) => b.kind === 'risk');
 const t = (id: string) => data?.nodes[id]?.title ?? id;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const yr = (y: number) => (Number.isFinite(y) && F && y < F.start + 75 ? String(Math.round(y)) : 'not within 75 years');
@@ -41,7 +42,18 @@ const projByKey = new Map((data?.projects ?? []).map((p) => [p.key, p]));
 
     {!data || !F || !main || !best ? <NoData problem={problem} what="map" /> : (
       <div class="page">
-        <section class="status">
+        <section class="status simple-only">
+          <p class="lead">
+            Today there is a <strong>{pct(main.p)} chance</strong> the world gets all its electricity from clean sources by {F.target}, with the projects already under way.
+          </p>
+          <div class="meter" role="img" aria-label={`${pct(main.p)} today; ${pct(best.p)} with new projects where they help most`}>
+            <span class="m-now" style={`width:${Math.max(1, main.p * 100)}%`}></span>
+            <span class="m-gain" style={`left:${main.p * 100}%;width:${Math.max(0, (best.p - main.p) * 100)}%`}></span>
+          </div>
+          <p class="body-sm muted"><span class="key now"></span>Today {pct(main.p)} · <span class="key gain"></span>With new projects where they help most: {pct(best.p)}</p>
+          <p class="body">The biggest thing holding it back: <a href={url(`/problems/${problem.slug}/map/#${main.bottleneck}`)}>{t(main.bottleneck!)}</a>.</p>
+        </section>
+        <section class="status adv-only">
           <p class="lead">
             With today's <a href="#projects">{data.projects.length} tracked projects</a> there's a <strong>{pct(main.p)}</strong> chance of reaching this by {F.target}, and half of the simulated futures get there by <strong>{yr(main.median)}</strong>. What holds it back most: <a href={url(`/problems/${problem.slug}/map/#${main.bottleneck}`)}>{t(main.bottleneck!)}</a>.
           </p>
@@ -56,12 +68,12 @@ const projByKey = new Map((data?.projects ?? []).map((p) => [p.key, p]));
             <article class="card primary">
               <p class="num data">1</p>
               <h3 class="subheading">Start a project where it helps most</h3>
-              <p class="body-sm muted">New projects here would raise the chance by {F.target} from {pct(main.p)} to {pct(best.p)}.</p>
+              <p class="body-sm muted"><span class="adv-only">New projects here would raise the chance by {F.target} from {pct(main.p)} to {pct(best.p)}.</span><span class="simple-only">These are the areas where a new project would make the biggest difference.</span></p>
               <ul class="plain">
                 {starts.map((s) => (
                   <li>
                     <a class="body-sm" href={url(`/problems/${problem.slug}/map/#${s.unit}`)}>{t(s.unit)}</a>
-                    <span class="body-sm muted"> · {t(s.subgoal)}</span>
+                    <span class="body-sm muted adv-only"> · {t(s.subgoal)}</span>
                     <a class="create body-sm" href={createUrl(s.subgoal, s.unit !== s.subgoal ? s.unit : undefined)}><Icon name="plus" size={12} />Open a project here</a>
                   </li>
                 ))}
@@ -70,7 +82,7 @@ const projByKey = new Map((data?.projects ?? []).map((p) => [p.key, p]));
             <article class="card">
               <p class="num data">2</p>
               <h3 class="subheading">Join a leading project</h3>
-              <p class="body-sm muted">Active projects you can contribute to, back or partner with today.</p>
+              <p class="body-sm muted">Active projects you can help with, back or partner with today.</p>
               <ul class="plain">
                 {join3.map((p) => (
                   <li><a class="body-sm" href={p.url!} {...ext(p)}>{p.title}</a><span class="body-sm muted"> · {t(p.step ?? p.subgoal)}</span></li>
@@ -78,7 +90,7 @@ const projByKey = new Map((data?.projects ?? []).map((p) => [p.key, p]));
               </ul>
               <a class="more body-sm" href="#projects">All leading projects <Icon name="arrow" size={12} /></a>
             </article>
-            <article class="card">
+            <article class="card adv-only">
               <p class="num data">3</p>
               <h3 class="subheading">Keep key projects going</h3>
               <p class="body-sm muted">The tracked projects the forecast depends on most.</p>
@@ -94,7 +106,26 @@ const projByKey = new Map((data?.projects ?? []).map((p) => [p.key, p]));
 
         <div id="projects"><LeadingProjects data={data} problem={problem} limit={6} /></div>
 
-        <section id="forecast" class="fc-sec">
+        <section class="outlook simple-only" aria-labelledby="out-h">
+          <h2 id="out-h" class="heading">Where this is heading</h2>
+          <p class="body-sm muted">The chance of reaching the goal by {F.target}, in three futures.</p>
+          <ul class="bars">
+            {[
+              { label: 'If new projects start where they help most', p: best.p, cls: 'gain' },
+              { label: 'With the projects under way today', p: main.p, cls: 'now' },
+              ...(risk ? [{ label: 'If today’s projects stall', p: risk.p, cls: 'risk' }] : []),
+            ].map((b) => (
+              <li>
+                <span class="body-sm">{b.label}</span>
+                <span class="track"><span class:list={['fill', b.cls]} style={`width:${Math.max(1, b.p * 100)}%`}></span></span>
+                <strong class="data">{pct(b.p)}</strong>
+              </li>
+            ))}
+          </ul>
+          <p class="body-sm muted">These come from a model that simulates thousands of possible futures, so they are estimates, not predictions. <button type="button" class="linkish" data-set-view="advanced">See the full forecast</button></p>
+        </section>
+
+        <section id="forecast" class="fc-sec adv-only">
           <div class="head">
             <h2 class="heading">Forecast</h2>
             <p class="body-sm muted">Each line is one way forward, simulated thousands of times. Select a line to see where its projects start and when the goal is reached.</p>
@@ -121,6 +152,21 @@ const projByKey = new Map((data?.projects ?? []).map((p) => [p.key, p]));
   .plain { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: grid; gap: var(--space-2); }
   .create { display: inline-flex; gap: 2px; align-items: center; margin-left: var(--space-2); white-space: nowrap; font-weight: 500; }
   .more { display: inline-flex; gap: var(--space-1); align-items: center; }
+  .meter { position: relative; height: 14px; background: var(--surface-2); border-radius: var(--radius-pill); overflow: hidden; max-width: 640px; }
+  .meter span { position: absolute; top: 0; bottom: 0; left: 0; }
+  .m-now, .fill.now, .key.now { background: var(--ink); }
+  .m-gain, .fill.gain, .key.gain { background: var(--signal); }
+  .fill.risk { background: var(--ink-muted); }
+  .key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .outlook { display: grid; gap: var(--space-3); max-width: 760px; }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .bars li { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 48px; gap: var(--space-3); align-items: center; }
+  @media (max-width: 560px) { .bars li { grid-template-columns: minmax(0, 1fr) 48px; } .bars li > span:first-child { grid-column: 1 / -1; } }
+  .track { height: 12px; background: var(--surface-2); border-radius: var(--radius-pill); overflow: hidden; }
+  .fill { display: block; height: 100%; border-radius: var(--radius-pill); }
+  .bars strong { text-align: right; }
+  .linkish { font: inherit; color: var(--signal); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .fc-sec { display: grid; gap: var(--space-4); }
   .head { display: grid; gap: var(--space-1); max-width: 70ch; }
 </style>

@@ -1,0 +1,65 @@
+---
+/**
+ * A project opened since the last build: /projects/live/?n=<issue number>. Rendered
+ * entirely in the browser from GitHub until the next build gives it its own page.
+ */
+import '../../../../styles/projects.css';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ProblemHeader from '../../../../components/ProblemHeader.astro';
+import LiveStatus from '../../../../components/LiveStatus.astro';
+import { activeProblems } from '../../../../data/problems';
+import { getProblemData } from '../../../../lib/problemData';
+import { projectsSetup } from '../../../../lib/projectPage';
+import { site, url } from '../../../../site.config';
+
+export function getStaticPaths() {
+  return activeProblems.map((problem) => ({ params: { slug: problem.slug }, props: { problem } }));
+}
+const { problem } = Astro.props;
+const data = await getProblemData(problem);
+const { raw, ctx } = await projectsSetup(problem, data);
+const json = JSON.stringify({ raw, ctx, repo: site.repo }).replace(/</g, '\\u003c');
+---
+<BaseLayout title={`Project · ${problem.number}. ${problem.title}`}>
+  <div class="wrap">
+    <ProblemHeader problem={problem} current="projects" />
+    <div class="page">
+      <div class="bar">
+        <a class="back body-sm" href={url(`/problems/${problem.slug}/projects/`)}>← Projects</a>
+        <LiveStatus />
+      </div>
+      <div data-live-root><p class="body muted">Loading the project from GitHub…</p></div>
+    </div>
+  </div>
+  <script type="application/json" id="pj-data" set:html={json} />
+</BaseLayout>
+
+<script>
+  import { mountLive } from '../../../../lib/live';
+  import { renderProject, projectHref } from '../../../../lib/projectView';
+  const d = JSON.parse(document.getElementById('pj-data')!.textContent!);
+  const n = Number(new URLSearchParams(location.search).get('n'));
+  // Built since? Go to its own page.
+  if (d.ctx.built.includes(n)) location.replace(projectHref(d.ctx, n));
+  let tries = 0;
+  mountLive({
+    repo: d.repo,
+    raw: d.raw,
+    root: document.querySelector<HTMLElement>('[data-live-root]')!,
+    status: document.querySelector<HTMLElement>('[data-live-status]'),
+    render: (ps) => {
+      const p = ps.find((x) => x.number === n && x.problem === d.ctx.slug);
+      if (p) { document.title = `${p.title} · Projects`; return renderProject(p, d.ctx); }
+      return tries++ === 0
+        ? '<p class="body muted">Loading the project from GitHub…</p>'
+        : `<p class="body">Project #${n || '?'} isn't here yet. If you just opened it on GitHub, it shows up within a minute; this page checks by itself.</p>`;
+    },
+  });
+</script>
+
+<style>
+  .page { display: grid; gap: var(--space-6); margin-top: var(--space-6); }
+  .page > * { min-width: 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; align-items: center; }
+  .back { color: var(--ink-muted); text-decoration: none; }
+</style>

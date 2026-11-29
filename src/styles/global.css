@@ -57,3 +57,7 @@ h1, h2, h3, p { margin: 0; }
 .prose th, .prose td { padding: var(--space-2) var(--space-3); border-bottom: var(--stroke-hairline) solid var(--line); }
 .prose td { font-variant-numeric: tabular-nums; }
 .prose hr { border: 0; border-top: var(--stroke-hairline) solid var(--line); }
+
+/* Simple / Advanced view (switch in the top bar). Mark content .adv-only or .simple-only. */
+html[data-view='simple'] .adv-only { display: none !important; }
+html[data-view='advanced'] .simple-only { display: none !important; }

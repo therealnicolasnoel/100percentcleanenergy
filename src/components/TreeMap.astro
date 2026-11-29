@@ -254,7 +254,7 @@ const unsupported = subgoals.filter((id) => !data.nodes[id].sources.length).leng
       else if (card) { const e = c.querySelector<SVGPathElement>(`[data-edge$=">${CSS.escape(id)}"]`); const from = e?.dataset.edge?.split('>')[0]; if (from) { on.add(e!.dataset.edge!); up(from); } }
       c.querySelectorAll<SVGPathElement>('[data-edge]').forEach((e) => e.classList.toggle('on', on.has(e.dataset.edge!)));
       if (scroll && card) card.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
-      history.replaceState(null, '', `#${panel}`);
+      if (panel !== root.dataset.root || location.hash) history.replaceState(null, '', `#${panel}`);
     };
     root.addEventListener('click', (ev) => {
       const t = ev.target as HTMLElement;
