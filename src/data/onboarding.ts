@@ -25,7 +25,7 @@ export const ONBOARDING = {
       id: 'evidence',
       kicker: 'What’s working',
       title: 'See where effort is going, and where it’s missing.',
-      body: 'We map {orgs} organisations and {projects} projects, and a model shows how much each one moves the odds. Today, “{example}” has a {chance} chance of happening by 2050. That number isn’t fixed. Projects change it.',
+      body: 'We map {orgs} organisations and {projects} projects, and a model shows how much each one moves the odds. Today, the odds that “{example}” happens by 2050 are {chance}. That number isn’t fixed. Projects change it.',
     },
     {
       id: 'you',
