@@ -1,35 +1,6 @@
 {
-  "generated_at": "2026-11-26T13:25:38.261Z",
+  "generated_at": "2026-11-30T16:30:40.070Z",
   "steps": [
-    {
-      "id": "t12838",
-      "parent": "supply",
-      "title": "Photovoltaic Systems and Sustainability",
-      "description": "This cluster of papers focuses on the environmental impacts, life cycle assessment, energy payback time, and greenhouse gas emissions of solar energy technologies, particularly photovoltaic systems. It also explores the integration of solar panels with agriculture (agrivoltaic systems) and the recycling and end-of-life management of photovoltaic modules.",
-      "keywords": [
-        "agrivoltaics",
-        "floating photovoltaics",
-        "solar panel recycling",
-        "residential solar energy",
-        "photovoltaic installations",
-        "photovoltaic industry",
-        "energy payback time",
-        "solar energy policy",
-        "solar energy adoption",
-        "solar panel installation",
-        "utility-scale solar",
-        "solar street lighting"
-      ],
-      "topic": {
-        "id": "T12838",
-        "subfield": "Renewable Energy, Sustainability and the Environment",
-        "field": "Energy",
-        "works_count": 40572,
-        "url": "https://openalex.org/T12838"
-      },
-      "papers": 12,
-      "origin": "scanner"
-    },
     {
       "id": "t10680",
       "parent": "supply",
@@ -53,10 +24,39 @@
         "id": "T10680",
         "subfield": "Renewable Energy, Sustainability and the Environment",
         "field": "Energy",
-        "works_count": 112209,
+        "works_count": 112437,
         "url": "https://openalex.org/T10680"
       },
-      "papers": 11,
+      "papers": 12,
+      "origin": "scanner"
+    },
+    {
+      "id": "t12838",
+      "parent": "supply",
+      "title": "Photovoltaic Systems and Sustainability",
+      "description": "This cluster of papers focuses on the environmental impacts, life cycle assessment, energy payback time, and greenhouse gas emissions of solar energy technologies, particularly photovoltaic systems. It also explores the integration of solar panels with agriculture (agrivoltaic systems) and the recycling and end-of-life management of photovoltaic modules.",
+      "keywords": [
+        "agrivoltaics",
+        "floating photovoltaics",
+        "solar panel recycling",
+        "residential solar energy",
+        "photovoltaic installations",
+        "photovoltaic industry",
+        "energy payback time",
+        "solar energy policy",
+        "solar energy adoption",
+        "solar panel installation",
+        "utility-scale solar",
+        "solar street lighting"
+      ],
+      "topic": {
+        "id": "T12838",
+        "subfield": "Renewable Energy, Sustainability and the Environment",
+        "field": "Energy",
+        "works_count": 40715,
+        "url": "https://openalex.org/T12838"
+      },
+      "papers": 12,
       "origin": "scanner"
     },
     {
@@ -82,7 +82,7 @@
         "id": "T12503",
         "subfield": "Sociology and Political Science",
         "field": "Social Sciences",
-        "works_count": 21083,
+        "works_count": 21021,
         "url": "https://openalex.org/T12503"
       },
       "papers": 10,
@@ -103,15 +103,15 @@
         "renewable energy law",
         "oil and gas regulation",
         "EU energy law",
-        "Federal Energy Regulatory Commission",
         "nuclear law",
-        "natural gas regulation"
+        "Federal Energy Regulatory Commission",
+        "electricity market regulation"
       ],
       "topic": {
         "id": "T13758",
         "subfield": "Law",
         "field": "Social Sciences",
-        "works_count": 57445,
+        "works_count": 57251,
         "url": "https://openalex.org/T13758"
       },
       "papers": 4,
@@ -140,7 +140,7 @@
         "id": "T12414",
         "subfield": "Management, Monitoring, Policy and Law",
         "field": "Environmental Science",
-        "works_count": 100732,
+        "works_count": 100921,
         "url": "https://openalex.org/T12414"
       },
       "papers": 4,
@@ -157,8 +157,8 @@
         "power system operation",
         "electricity market liberalization",
         "unit commitment",
-        "generation scheduling",
         "electricity market design",
+        "generation scheduling",
         "wind power integration",
         "electricity pricing",
         "day-ahead market",
@@ -169,10 +169,10 @@
         "id": "T10424",
         "subfield": "Electrical and Electronic Engineering",
         "field": "Engineering",
-        "works_count": 119247,
+        "works_count": 119420,
         "url": "https://openalex.org/T10424"
       },
-      "papers": 42,
+      "papers": 43,
       "origin": "scanner"
     },
     {
@@ -198,10 +198,10 @@
         "id": "T10603",
         "subfield": "Electrical and Electronic Engineering",
         "field": "Engineering",
-        "works_count": 82437,
+        "works_count": 82644,
         "url": "https://openalex.org/T10603"
       },
-      "papers": 25,
+      "papers": 26,
       "origin": "scanner"
     },
     {
@@ -227,7 +227,7 @@
         "id": "T12451",
         "subfield": "Electrical and Electronic Engineering",
         "field": "Engineering",
-        "works_count": 50049,
+        "works_count": 50163,
         "url": "https://openalex.org/T12451"
       },
       "papers": 7,
@@ -256,10 +256,10 @@
         "id": "T11185",
         "subfield": "Electrical and Electronic Engineering",
         "field": "Engineering",
-        "works_count": 80296,
+        "works_count": 80406,
         "url": "https://openalex.org/T11185"
       },
-      "papers": 35,
+      "papers": 36,
       "origin": "scanner"
     },
     {
@@ -285,7 +285,7 @@
         "id": "T14444",
         "subfield": "Energy Engineering and Power Technology",
         "field": "Energy",
-        "works_count": 50960,
+        "works_count": 51140,
         "url": "https://openalex.org/T14444"
       },
       "papers": 26,
@@ -314,7 +314,7 @@
         "id": "T11225",
         "subfield": "Renewable Energy, Sustainability and the Environment",
         "field": "Energy",
-        "works_count": 69146,
+        "works_count": 69388,
         "url": "https://openalex.org/T11225"
       },
       "papers": 17,
@@ -343,10 +343,10 @@
         "id": "T10597",
         "subfield": "Nuclear Energy and Engineering",
         "field": "Energy",
-        "works_count": 176752,
+        "works_count": 176867,
         "url": "https://openalex.org/T10597"
       },
-      "papers": 14,
+      "papers": 15,
       "origin": "scanner"
     },
     {
@@ -372,7 +372,7 @@
         "id": "T11941",
         "subfield": "Safety, Risk, Reliability and Quality",
         "field": "Engineering",
-        "works_count": 32282,
+        "works_count": 32369,
         "url": "https://openalex.org/T11941"
       },
       "papers": 8,
@@ -401,7 +401,7 @@
         "id": "T11007",
         "subfield": "Energy Engineering and Power Technology",
         "field": "Energy",
-        "works_count": 72612,
+        "works_count": 72883,
         "url": "https://openalex.org/T11007"
       },
       "papers": 4,
@@ -430,7 +430,7 @@
         "id": "T13146",
         "subfield": "Finance",
         "field": "Economics, Econometrics and Finance",
-        "works_count": 55544,
+        "works_count": 55789,
         "url": "https://openalex.org/T13146"
       },
       "papers": 7,
@@ -459,7 +459,7 @@
         "id": "T10471",
         "subfield": "Economics and Econometrics",
         "field": "Economics, Econometrics and Finance",
-        "works_count": 172791,
+        "works_count": 173050,
         "url": "https://openalex.org/T10471"
       },
       "papers": 13,
@@ -488,7 +488,7 @@
         "id": "T12271",
         "subfield": "Renewable Energy, Sustainability and the Environment",
         "field": "Energy",
-        "works_count": 105242,
+        "works_count": 105530,
         "url": "https://openalex.org/T12271"
       },
       "papers": 11,
