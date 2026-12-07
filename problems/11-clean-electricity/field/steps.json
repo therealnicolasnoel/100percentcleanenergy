@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26T13:25:38.261Z",
+  "generated_at": "2026-12-07T16:36:08.387Z",
   "steps": [
     {
       "id": "t12838",
@@ -18,16 +18,16 @@
         "solar energy adoption",
         "solar panel installation",
         "utility-scale solar",
-        "solar street lighting"
+        "end-of-life solar panels"
       ],
       "topic": {
         "id": "T12838",
         "subfield": "Renewable Energy, Sustainability and the Environment",
         "field": "Energy",
-        "works_count": 40572,
+        "works_count": 41120,
         "url": "https://openalex.org/T12838"
       },
-      "papers": 12,
+      "papers": 13,
       "origin": "scanner"
     },
     {
@@ -53,10 +53,10 @@
         "id": "T10680",
         "subfield": "Renewable Energy, Sustainability and the Environment",
         "field": "Energy",
-        "works_count": 112209,
+        "works_count": 113340,
         "url": "https://openalex.org/T10680"
       },
-      "papers": 11,
+      "papers": 12,
       "origin": "scanner"
     },
     {
@@ -74,18 +74,18 @@
         "local acceptance",
         "solar photovoltaic adoption",
         "public support for renewable energy",
-        "community renewable energy",
         "attitudes toward renewable energy",
-        "social acceptance of renewable energy"
+        "community renewable energy",
+        "renewable energy awareness"
       ],
       "topic": {
         "id": "T12503",
         "subfield": "Sociology and Political Science",
         "field": "Social Sciences",
-        "works_count": 21083,
+        "works_count": 21465,
         "url": "https://openalex.org/T12503"
       },
-      "papers": 10,
+      "papers": 9,
       "origin": "scanner"
     },
     {
@@ -103,15 +103,15 @@
         "renewable energy law",
         "oil and gas regulation",
         "EU energy law",
-        "Federal Energy Regulatory Commission",
         "nuclear law",
-        "natural gas regulation"
+        "Federal Energy Regulatory Commission",
+        "electricity market regulation"
       ],
       "topic": {
         "id": "T13758",
         "subfield": "Law",
         "field": "Social Sciences",
-        "works_count": 57445,
+        "works_count": 57705,
         "url": "https://openalex.org/T13758"
       },
       "papers": 4,
@@ -140,7 +140,7 @@
         "id": "T12414",
         "subfield": "Management, Monitoring, Policy and Law",
         "field": "Environmental Science",
-        "works_count": 100732,
+        "works_count": 102294,
         "url": "https://openalex.org/T12414"
       },
       "papers": 4,
@@ -157,8 +157,8 @@
         "power system operation",
         "electricity market liberalization",
         "unit commitment",
-        "generation scheduling",
         "electricity market design",
+        "generation scheduling",
         "wind power integration",
         "electricity pricing",
         "day-ahead market",
@@ -169,10 +169,10 @@
         "id": "T10424",
         "subfield": "Electrical and Electronic Engineering",
         "field": "Engineering",
-        "works_count": 119247,
+        "works_count": 120196,
         "url": "https://openalex.org/T10424"
       },
-      "papers": 42,
+      "papers": 41,
       "origin": "scanner"
     },
     {
@@ -198,10 +198,10 @@
         "id": "T10603",
         "subfield": "Electrical and Electronic Engineering",
         "field": "Engineering",
-        "works_count": 82437,
+        "works_count": 83706,
         "url": "https://openalex.org/T10603"
       },
-      "papers": 25,
+      "papers": 27,
       "origin": "scanner"
     },
     {
@@ -217,17 +217,17 @@
         "power system automation",
         "power system communication",
         "electricity metering",
-        "smart distribution networks",
         "power communication network",
         "rural power supply",
         "power supply enterprises",
-        "electrical automation"
+        "electrical automation",
+        "power grid monitoring"
       ],
       "topic": {
         "id": "T12451",
         "subfield": "Electrical and Electronic Engineering",
         "field": "Engineering",
-        "works_count": 50049,
+        "works_count": 50596,
         "url": "https://openalex.org/T12451"
       },
       "papers": 7,
@@ -256,10 +256,10 @@
         "id": "T11185",
         "subfield": "Electrical and Electronic Engineering",
         "field": "Engineering",
-        "works_count": 80296,
+        "works_count": 81735,
         "url": "https://openalex.org/T11185"
       },
-      "papers": 35,
+      "papers": 34,
       "origin": "scanner"
     },
     {
@@ -285,10 +285,10 @@
         "id": "T14444",
         "subfield": "Energy Engineering and Power Technology",
         "field": "Energy",
-        "works_count": 50960,
+        "works_count": 51649,
         "url": "https://openalex.org/T14444"
       },
-      "papers": 26,
+      "papers": 24,
       "origin": "scanner"
     },
     {
@@ -314,10 +314,10 @@
         "id": "T11225",
         "subfield": "Renewable Energy, Sustainability and the Environment",
         "field": "Energy",
-        "works_count": 69146,
+        "works_count": 70142,
         "url": "https://openalex.org/T11225"
       },
-      "papers": 17,
+      "papers": 16,
       "origin": "scanner"
     },
     {
@@ -343,7 +343,7 @@
         "id": "T10597",
         "subfield": "Nuclear Energy and Engineering",
         "field": "Energy",
-        "works_count": 176752,
+        "works_count": 177791,
         "url": "https://openalex.org/T10597"
       },
       "papers": 14,
@@ -372,39 +372,39 @@
         "id": "T11941",
         "subfield": "Safety, Risk, Reliability and Quality",
         "field": "Engineering",
-        "works_count": 32282,
+        "works_count": 32557,
         "url": "https://openalex.org/T11941"
       },
-      "papers": 8,
+      "papers": 7,
       "origin": "scanner"
     },
     {
-      "id": "t11007",
+      "id": "t10635",
       "parent": "firm",
-      "title": "Hybrid Renewable Energy Systems",
-      "description": "This cluster of papers focuses on the advancements, challenges, and potential of hydrogen energy systems and technologies. It covers various aspects such as renewable energy integration, electrolysis, power-to-gas technology, sustainability, energy storage, techno-economic analysis, fuel cells, and environmental impact.",
+      "title": "Hydraulic Fracturing and Reservoir Analysis",
+      "description": "This cluster of papers focuses on the hydraulic fracturing process in shale gas reservoirs, covering topics such as fracture propagation, stimulation design optimization, microseismic monitoring, reservoir simulation, fracture network characterization, and geomechanical modeling. The papers explore the challenges and opportunities associated with hydraulic fracturing in unconventional reservoirs, aiming to improve understanding and performance in this field.",
       "keywords": [
-        "green hydrogen",
-        "hybrid renewable energy systems",
-        "water electrolysis",
-        "hydrogen economy",
-        "hydrogen energy",
-        "off-grid power supply",
-        "diesel generator",
-        "hybrid energy systems",
-        "hydrogen infrastructure",
-        "electrolyzer",
-        "levelized cost of hydrogen",
-        "power-to-gas"
+        "hydraulic fracturing",
+        "horizontal wells",
+        "well stimulation",
+        "fracture conductivity",
+        "fracture propagation",
+        "unconventional reservoirs",
+        "induced seismicity",
+        "low-permeability reservoirs",
+        "natural fractures",
+        "in-situ stress",
+        "hydraulic fractures",
+        "multistage hydraulic fracturing"
       ],
       "topic": {
-        "id": "T11007",
-        "subfield": "Energy Engineering and Power Technology",
+        "id": "T10635",
+        "subfield": "Fuel Technology",
         "field": "Energy",
-        "works_count": 72612,
-        "url": "https://openalex.org/T11007"
+        "works_count": 60613,
+        "url": "https://openalex.org/T10635"
       },
-      "papers": 4,
+      "papers": 5,
       "origin": "scanner"
     },
     {
@@ -430,10 +430,10 @@
         "id": "T13146",
         "subfield": "Finance",
         "field": "Economics, Econometrics and Finance",
-        "works_count": 55544,
+        "works_count": 56478,
         "url": "https://openalex.org/T13146"
       },
-      "papers": 7,
+      "papers": 8,
       "origin": "scanner"
     },
     {
@@ -459,7 +459,7 @@
         "id": "T10471",
         "subfield": "Economics and Econometrics",
         "field": "Economics, Econometrics and Finance",
-        "works_count": 172791,
+        "works_count": 174153,
         "url": "https://openalex.org/T10471"
       },
       "papers": 13,
@@ -488,7 +488,7 @@
         "id": "T12271",
         "subfield": "Renewable Energy, Sustainability and the Environment",
         "field": "Energy",
-        "works_count": 105242,
+        "works_count": 106191,
         "url": "https://openalex.org/T12271"
       },
       "papers": 11,
